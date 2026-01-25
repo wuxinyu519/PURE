@@ -34,8 +34,14 @@ data/
 qsub run.sh
 ```
 **Key arguments:**
+- `MODE={train|test|all}`: Run mode - `train` for training only, `test` for evaluation only, `all` for both (use with run.sh)
 - `--use_gmm`: Enable GMM alignment
 - `--gmm_K`: Number of prototypes (default: 5)
 - `--freeze_clip`: Freeze CLIP encoder
 - `--w_cls`, `--w_recon`, `--w_kl`, `--w_clip`: Loss weights
+
+## Related Links
+
+For our checkpoints and data, we will release it once paper get accepted.
+
 
