@@ -317,10 +317,6 @@ def validate(models, loader, device, args):
 
 # ====================== Main ======================
 def main(args):
-    import random, os
-    seed = 42
-    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed); os.environ['PYTHONHASHSEED'] = str(seed)
 
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     if args.use_gmm and not GMM_AVAILABLE:

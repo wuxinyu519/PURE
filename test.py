@@ -62,7 +62,7 @@ def compute_metrics(predictions, gts, probs):
         recall=recall,
         f1=f1,
         ap=ap,
-        auroc=auroc,  # <-- added
+        auroc=auroc,
         fake_acc=fake_acc,
         real_acc=real_acc,
     )
@@ -167,10 +167,6 @@ def eval_split(
 # Main
 # =====================================================
 def main(args):
-    import random, os
-    seed = 42
-    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed); os.environ['PYTHONHASHSEED'] = str(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {device}")
 

@@ -3,8 +3,8 @@
 #PBS -o cifake.out
 #PBS -e cifake.err
 #PBS -l walltime=24:00:00
-#PBS -q poderoso
-#PBS -l select=1:ncpus=8:ngpus=1:host=gpu008
+#PBS -q instructional
+#PBS -l select=1:ncpus=8:ngpus=1:host=gpu011
 # poderoso
 # gallagher
 mkdir -p logs
@@ -14,7 +14,7 @@ module load cuda12.6/toolkit
 eval "$(conda shell.bash hook)"
 conda activate deepfake
 
-export CUDA_VISIBLE_DEVICES=2
+export CUDA_VISIBLE_DEVICES=0
 MODE=${1:-all} # train | test | all
 
 # ================== Config ==================
@@ -45,7 +45,7 @@ W_ALIGN=1
 WARMUP_EPOCHS=0
 
 if [ "$USE_GMM" = true ]; then
-    SAVE_DIR="./checkpoints_forgery_prototype_K${GMM_K}_cifake_leakyrelu" 
+    SAVE_DIR="./checkpoints_forgery_prototype_K${GMM_K}_cifake" 
 else
     SAVE_DIR="./checkpoints_baseline_cifake"
 fi
